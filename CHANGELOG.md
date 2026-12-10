@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 1.0.6 — DSH CLI 2.188.1+ structured_output 兼容修复
+
+- 修复 DSH CLI 2.188.1 起（含 2.190.0）structured_output 全部失效的问题：新版 CLI 在 execute 时把模型的原始提交直接对 `--json-schema` 校验、不再拆包装层，而 `--tools structured_output` 生成的工具 schema 要求 `{"data":{...}}` 包装形提交；旧提示词又让模型提交根级裸形，两者组合必然校验失败，最终报「官方 CLI 未返回原生 structured_output 结果」。2.187.0 及更早版本未实际启用该校验，故此前不受影响。
+- 兼容补丁（国内/国际两通道同步）：`--json-schema` 换成 `{properties:{data:…},required:['data'],additionalProperties:false}` 包装形；系统提示词改为要求模型提交 `{"data":{"text":"…","toolCalls":[]}}`；`parseStructuredResponse` 头部新增单键 `data` 自动拆包，同时兼容新旧 CLI 的裸形与包装形提交；诊断信息新增 `unwrapped-data-envelope` 标记便于排查。
+- 已在桌面端 DSH 0.2.2-rc.5 + CLI 2.190.0 + hy4-flash (free) 实测验收，调用恢复正常。
+- Fix structured_output breakage with DSH CLI 2.188.1+: the new CLI validates the model's raw submission against `--json-schema` without unwrapping, while the structured_output tool schema requires a `{"data":{...}}` envelope, making every call fail with "no native structured_output". This patch (applied to both CN and INTL channels) wraps the JSON schema, updates the system prompt, and auto-unwraps a single-key `data` envelope in `parseStructuredResponse`, remaining compatible with both old and new CLI shapes. Verified on desktop DSH 0.2.2-rc.5 + CLI 2.190.0 with hy4-flash (free).
+
 ## 1.0.5 — DSH 0.2.2-rc.5 兼容补丁
 
 - 仅调整兼容声明：`engines.dsh` 与 7 个 DSH peer 依赖新增精确 `0.2.2-rc.5`，保留全部原有版本；运行时代码未改动。
