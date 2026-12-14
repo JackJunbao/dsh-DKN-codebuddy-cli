@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 1.0.7 — DSH 0.3.0-rc.1 兼容补丁
+
+- 仅调整兼容声明：`engines.dsh` 与 7 个 DSH peer 依赖新增精确 `0.3.0-rc.1`，保留全部原有版本；cordis 放宽为 `^4.0.5 || ^4.2.0`，react 放宽为 `^18.2.0 || ^19.0.0`（0.3.0 客户端运行 React 19）。运行时代码未改动。
+- 依据官方升级指南核对：0.2.2-rc.5 → 0.3.0-rc.1 各版破坏性变更不触及本插件使用的表面（dsh-llm 仍导出 LlmAdapter、ctx.attachments 图片服务仍在、schemastery 3.19.0 满足 ^3.18.5），故本补丁为纯声明更新。
+- 已在桌面端 DSH 0.3.0-rc.1 + CLI 2.190.0 实测加载通过（重启后插件条目 active）。
+- Metadata-only compatibility patch: add exact `0.3.0-rc.1` support to `engines.dsh` and all seven DSH peer dependencies; widen cordis to `^4.0.5 || ^4.2.0` and react to `^18.2.0 || ^19.0.0` (0.3.0 clients run React 19). Runtime code unchanged. Audited the official upgrade guides: no breaking change between 0.2.2-rc.5 and 0.3.0-rc.1 touches the surfaces this plugin uses. Verified loading on desktop DSH 0.3.0-rc.1 + CLI 2.190.0.
+
 ## 1.0.6 — DSH CLI 2.188.1+ structured_output 兼容修复
 
 - 修复 DSH CLI 2.188.1 起（含 2.190.0）structured_output 全部失效的问题：新版 CLI 在 execute 时把模型的原始提交直接对 `--json-schema` 校验、不再拆包装层，而 `--tools structured_output` 生成的工具 schema 要求 `{"data":{...}}` 包装形提交；旧提示词又让模型提交根级裸形，两者组合必然校验失败，最终报「官方 CLI 未返回原生 structured_output 结果」。2.187.0 及更早版本未实际启用该校验，故此前不受影响。
