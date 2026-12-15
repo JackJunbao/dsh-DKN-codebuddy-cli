@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-**1.0.7 整合版：修复 DSH CLI 2.188.1+ 的 structured_output 失效问题（详见 [CHANGELOG](CHANGELOG.md)），支持 DSH 0.3.0-rc.1，并保留已支持的 0.2.1 / 0.2.2 候选版本。**
+**1.0.7 整合版：修复 DSH CLI 2.188.1+ 的 structured_output 失效问题（详见 [CHANGELOG](CHANGELOG.md)），支持 DSH 0.3.0-rc.1 / rc.2，并保留已支持的 0.2.1 / 0.2.2 候选版本。**
 
 [下载最新版](https://raw.githubusercontent.com/JackJunbao/dsh-DKN-codebuddy-cli/main/releases/dsh-dkn-codebuddy-cli-1.0.7.tgz) 一个安装包、一个 CodeBuddy 侧栏入口，内部保留国内与国际两个官方 CLI 提供方。DSH 继续管理会话和业务工具。
 
@@ -25,7 +25,7 @@
 
 - DSH CLI 2.188.1 及以上版本必须使用 1.0.6 及以上的补丁版本；更早的插件版本在这些 CLI 上 structured_output 全部失效（症状：报「官方 CLI 未返回原生 structured_output 结果」）。
 - 上游 DSH CLI 修复拆包逻辑之前，请勿用 npm 上游包覆盖本补丁，否则会退回失效状态。
-- DSH 0.3.0-rc.1（客户端运行 React 19）自 1.0.7 起支持；升级 DSH 后插件若被拒载，先核对插件版本是否覆盖当前 DSH 版本。
+- DSH 0.3.0-rc.1 / 0.3.0-rc.2（客户端运行 React 19）自 1.0.7 起支持；升级 DSH 后插件若被拒载，先核对插件版本是否覆盖当前 DSH 版本。
 
 ## 本轮验证
 

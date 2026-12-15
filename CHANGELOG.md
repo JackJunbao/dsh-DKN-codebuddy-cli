@@ -1,11 +1,11 @@
 # 更新记录 / Changelog
 
-## 1.0.7 — DSH 0.3.0-rc.1 兼容补丁
+## 1.0.7 — DSH 0.3.0-rc.1 / rc.2 兼容补丁
 
-- 仅调整兼容声明：`engines.dsh` 与 7 个 DSH peer 依赖新增精确 `0.3.0-rc.1`，保留全部原有版本；cordis 放宽为 `^4.0.5 || ^4.2.0`，react 放宽为 `^18.2.0 || ^19.0.0`（0.3.0 客户端运行 React 19）。运行时代码未改动。
-- 依据官方升级指南核对：0.2.2-rc.5 → 0.3.0-rc.1 各版破坏性变更不触及本插件使用的表面（dsh-llm 仍导出 LlmAdapter、ctx.attachments 图片服务仍在、schemastery 3.19.0 满足 ^3.18.5），故本补丁为纯声明更新。
-- 已在桌面端 DSH 0.3.0-rc.1 + CLI 2.190.0 实测加载通过（重启后插件条目 active）。
-- Metadata-only compatibility patch: add exact `0.3.0-rc.1` support to `engines.dsh` and all seven DSH peer dependencies; widen cordis to `^4.0.5 || ^4.2.0` and react to `^18.2.0 || ^19.0.0` (0.3.0 clients run React 19). Runtime code unchanged. Audited the official upgrade guides: no breaking change between 0.2.2-rc.5 and 0.3.0-rc.1 touches the surfaces this plugin uses. Verified loading on desktop DSH 0.3.0-rc.1 + CLI 2.190.0.
+- 仅调整兼容声明：`engines.dsh` 与 7 个 DSH peer 依赖新增精确 `0.3.0-rc.1` 与 `0.3.0-rc.2`，保留全部原有版本；cordis 放宽为 `^4.0.5 || ^4.2.0`，react 放宽为 `^18.2.0 || ^19.0.0`（0.3.0 客户端运行 React 19）。运行时代码未改动。
+- 依据官方升级指南核对：0.2.2-rc.5 → 0.3.0-rc.2 各版破坏性变更不触及本插件使用的表面（dsh-llm 仍导出 LlmAdapter、ctx.attachments 图片服务仍在、schemastery 3.20.0 满足 ^3.18.5；rc.1→rc.2 唯一变更为 CUA 原生构建产物清理），故本补丁为纯声明更新。
+- 已在桌面端 DSH 0.3.0-rc.1 + CLI 2.190.0 实测加载通过（重启后插件条目 active）；0.3.0-rc.2 的放宽为同链路本地补丁，重启验证后生效。
+- Metadata-only compatibility patch: add exact `0.3.0-rc.1` and `0.3.0-rc.2` support to `engines.dsh` and all seven DSH peer dependencies; widen cordis to `^4.0.5 || ^4.2.0` and react to `^18.2.0 || ^19.0.0` (0.3.0 clients run React 19). Runtime code unchanged. Audited the official upgrade guides: no breaking change between 0.2.2-rc.5 and 0.3.0-rc.2 touches the surfaces this plugin uses (the only rc.1→rc.2 item is CUA native build-output cleanup); schemastery 3.20.0 still satisfies ^3.18.5. Verified loading on desktop DSH 0.3.0-rc.1 + CLI 2.190.0; the rc.2 widening is a same-path local patch pending restart verification.
 
 ## 1.0.6 — DSH CLI 2.188.1+ structured_output 兼容修复
 
