@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 1.0.8 — DSH 0.3.0-rc.3 兼容补丁
+
+- 仅调整兼容声明：`engines.dsh` 与 7 个 DSH peer 依赖在原有白名单末尾追加精确 `0.3.0-rc.3`；运行时代码未改动，仅诊断里的 `pluginVersion` 跟着升到 1.0.8。
+- 依据官方升级指南核对：`v0.3.0-rc.2/` 目录（rc.2 → rc.3）只有 4 条变更——Chat 预设省略工作目录行并收窄工具、Computer Use 默认提供内置 computer-use 技能、CUA 默认开启、CUA 原生构建产物清理，均不触及本插件使用的表面（LlmAdapter 导出、attachments 服务、客户端注入槽位均未变），故本补丁仍为纯声明更新。
+- 症状回顾：DSH 升到 0.3.0-rc.3 后 `dsh plugin list` 报 `Plugin dsh-dkn-codebuddy-cli@1.0.7 is incompatible with dsh 0.3.0-rc.3`，profile 启动直接拒载该插件行。
+- Metadata-only compatibility patch: append exact `0.3.0-rc.3` to `engines.dsh` and all seven DSH peer dependencies; runtime code unchanged apart from the diagnostics `pluginVersion` bump. Audited the official `v0.3.0-rc.2` upgrade guides (rc.2 → rc.3): all four items concern the Chat preset and Computer Use, none touches this plugin's surfaces.
+
 ## 1.0.7 — DSH 0.3.0-rc.1 / rc.2 兼容补丁
 
 - 仅调整兼容声明：`engines.dsh` 与 7 个 DSH peer 依赖新增精确 `0.3.0-rc.1` 与 `0.3.0-rc.2`，保留全部原有版本；cordis 放宽为 `^4.0.5 || ^4.2.0`，react 放宽为 `^18.2.0 || ^19.0.0`（0.3.0 客户端运行 React 19）。运行时代码未改动。
