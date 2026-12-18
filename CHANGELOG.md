@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 1.0.9 — DSH 0.3.0-rc.4 兼容补丁
+
+- 仅调整兼容声明：`engines.dsh` 与 7 个 DSH peer 依赖在原有白名单末尾追加精确 `0.3.0-rc.4`（保留全部旧版本）；运行时代码未改动，仅诊断里的 `pluginVersion` 跟着升到 1.0.9。
+- 依据官方升级指南核对：`README.md` 索引中最新的迁移节仍是 `v0.3.0-rc.2`（描述 rc.2 → rc.3），**不存在 `v0.3.0-rc.3` 一节**，即官方未列出 rc.3 → rc.4 的任何破坏性变更，故本补丁为纯声明更新。
+- 症状回顾：DSH 升到 0.3.0-rc.4 后插件 1.0.8 的 `engines.dsh` 白名单止于 `0.3.0-rc.3`，插件被判定 incompatible 而拒载。
+- Metadata-only compatibility patch: append exact `0.3.0-rc.4` to `engines.dsh` and all seven DSH peer dependencies, keeping every previously listed version; runtime code unchanged apart from the diagnostics `pluginVersion` bump. The official upgrade-guide index lists no `v0.3.0-rc.3` section, meaning no migration item is documented for rc.3 → rc.4, and no surface this plugin uses changed.
+
 ## 1.0.8 — DSH 0.3.0-rc.3 兼容补丁
 
 - 仅调整兼容声明：`engines.dsh` 与 7 个 DSH peer 依赖在原有白名单末尾追加精确 `0.3.0-rc.3`；运行时代码未改动，仅诊断里的 `pluginVersion` 跟着升到 1.0.8。
